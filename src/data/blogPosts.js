@@ -6,6 +6,74 @@ const AUTHOR = { firstName: "Sheikh Sakibul", lastName: "Hasan" };
 
 export const STATIC_POSTS = [
     {
+        _id: "static-web-development-agency-dhaka-pricing-process",
+        slug: "web-development-agency-in-dhaka-pricing-and-process",
+        title: "Web Development Agency in Dhaka: Pricing & Process Explained (2026)",
+        excerpt:
+            "Hiring a web development agency in Dhaka? What a website costs, how payment works, and the step-by-step process from first call to launch, so you know what to expect before you pay.",
+        thumbnail: "/blog/web-development-agency-dhaka-pricing-process.jpg",
+        category: { name: "Web Development" },
+        tags: ["web development agency in Dhaka", "best web development company in Dhaka", "website development process", "website price in Dhaka", "Merul Badda"],
+        readingTime: 7,
+        author: AUTHOR,
+        createdAt: "2026-11-29T10:00:00+06:00",
+        publishedAt: "2026-11-29T10:00:00+06:00",
+        updatedAt: "2026-11-29T10:00:00+06:00",
+        content: `
+<p>If you are looking for a <strong>web development agency in Dhaka</strong>, two questions usually come first: <em>how much will it cost?</em> and <em>what happens after I pay?</em> Many business owners in Bangladesh have had a bad experience: a website that took months, an agency that stopped answering, or a price that kept growing. This guide explains, in plain words, how pricing and the development process work at a professional agency, using our own process at Extrain Web as the example.</p>
+
+<h2>Agency, freelancer or website builder?</h2>
+<ul>
+  <li><strong>Website builders</strong> (drag-and-drop tools) are cheap to start, but you pay every month, have limited control, and growing past a simple site is hard.</li>
+  <li><strong>A single freelancer</strong> can be a good fit for a small project. The risk is that one person handles design, coding, SEO and support, and if they get busy or disappear, the project stops.</li>
+  <li><strong>A web development agency</strong> has a team: design, development, testing and support. You get a written plan, a clear timeline and someone to call after launch.</li>
+</ul>
+<p>For a business website, an online store or custom software that your company will depend on, an agency is usually the safer choice.</p>
+
+<h2>How agencies in Dhaka price a website</h2>
+<p>Most serious agencies give a <strong>fixed price per project</strong>, based on the pages, features and design you need. Some work is charged separately because it continues after launch:</p>
+<ul>
+  <li><strong>One-time:</strong> design, development, admin dashboard, basic SEO setup, launch.</li>
+  <li><strong>Yearly:</strong> domain and hosting renewal.</li>
+  <li><strong>Optional monthly:</strong> maintenance, content updates, SEO and ads management.</li>
+</ul>
+<p>At the time of writing, our business website packages are <strong>Basic ৳12,000</strong>, <strong>Standard ৳25,000</strong> and <strong>Premium ৳50,000</strong>, and our <a href="/category/ecommerce">e-commerce packages</a> start from <strong>৳12,500</strong>. Prices can change, so always ask for a current quote. For the full breakdown, read our guide to <a href="/blog/website-development-cost-in-bangladesh-2026">website development cost in Bangladesh</a>.</p>
+
+<h2>How payment usually works</h2>
+<p>A common and fair arrangement is an <strong>advance to start</strong> and the <strong>rest at delivery</strong>, sometimes with a middle payment on bigger projects. Whatever you agree, make sure you get a <strong>money receipt for every payment</strong> that shows the total project amount, what you have paid and what is due. At Extrain Web every client gets a receipt with a project ID for each payment, so nothing is ever unclear.</p>
+
+<h2>Our process: from first call to launch</h2>
+<ol>
+  <li><strong>Free consultation.</strong> We talk on the phone, WhatsApp or at our office in Merul Badda about your business, your customers and what the website must do.</li>
+  <li><strong>Written proposal and price.</strong> You get the page list, features, timeline and a fixed price in writing before any work starts.</li>
+  <li><strong>Advance and kickoff.</strong> After the advance payment you receive a receipt, and we collect your logo, text, photos and any login details we need.</li>
+  <li><strong>Design.</strong> We design the main pages first and share them with you. You give feedback, and we adjust until you are happy.</li>
+  <li><strong>Development.</strong> We build the website: mobile-friendly pages, admin dashboard, payment options like bKash, Nagad or cash on delivery if you sell online, and contact or WhatsApp buttons.</li>
+  <li><strong>SEO setup.</strong> Page titles, descriptions, fast loading, structured data, sitemap and Google Search Console, so Google can find you from day one.</li>
+  <li><strong>Review and testing.</strong> You check everything on your own phone and computer. We fix anything that is not right.</li>
+  <li><strong>Launch and handover.</strong> The site goes live on your domain, we show you how to use the dashboard, and the final payment is made.</li>
+  <li><strong>Support after launch.</strong> Every package includes a support period, and you can reach us directly on WhatsApp.</li>
+</ol>
+
+<h2>How long does it take?</h2>
+<p>The timeline depends mostly on the size of the project and how quickly content and feedback arrive. A small business website is usually much faster than a large online store or custom software. A good agency gives you a timeline in the proposal and tells you early if anything will change it.</p>
+
+<h2>Red flags when choosing an agency in Dhaka</h2>
+<ul>
+  <li>No portfolio of real, live websites you can open yourself.</li>
+  <li>No written price or timeline, just "we'll see".</li>
+  <li>The domain is registered in the agency's name instead of yours.</li>
+  <li>No receipts for payments.</li>
+  <li>Prices that are far below everyone else, with no clear list of what is included.</li>
+  <li>No answer about support after launch.</li>
+</ul>
+<p>For a complete checklist, read <a href="/blog/best-web-development-company-in-badda-dhaka-how-to-choose">how to choose the best web development company in Dhaka</a>.</p>
+
+<h2>Talk to Extrain Web</h2>
+<p>Extrain Web is a custom website and software development company in Merul Badda, Dhaka. We build business websites, online stores and web software for clients across Bangladesh, with clear pricing, receipts for every payment and SEO from day one. See our work on the <a href="/website">website portfolio</a>, visit our <a href="/web-development-company-dhaka">Dhaka page</a>, or call / WhatsApp <a href="tel:+8801711946614">+880 1711-946614</a> for a free consultation.</p>
+`,
+    },
+    {
         _id: "static-ai-web-development-company-dhaka",
         slug: "ai-web-development-company-in-dhaka-bangladesh",
         title: "AI Web Development in Dhaka: How AI Is Changing Websites for Businesses in Bangladesh",
