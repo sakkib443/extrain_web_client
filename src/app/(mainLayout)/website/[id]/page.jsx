@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
                 siteName: "Extrain Web",
                 images: [
                     {
-                        url: website.images?.[0] || website.image || "/og-image.jpg",
+                        url: website.images?.[0] || website.image || "/og-extrain-web.jpg",
                         width: 1200,
                         height: 630,
                         alt: website.title,
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
                 card: "summary_large_image",
                 title: website.title,
                 description: website.description,
-                images: [website.images?.[0] || website.image || "/og-image.jpg"],
+                images: [website.images?.[0] || website.image || "/og-extrain-web.jpg"],
             },
         };
     } catch (error) {

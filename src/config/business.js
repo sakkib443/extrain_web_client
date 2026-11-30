@@ -42,5 +42,5 @@ export const MAP_URL = GOOGLE_MAPS_URL; // our Google Business Profile on Maps
 export const MAP_EMBED_URL = GOOGLE_MAPS_EMBED_URL; // shows the Extrain Web pin, not just the address
 
 // Social-share image (1200×630) and a small logo for Google
-export const OG_IMAGE = "/og-image.jpg";
+export const OG_IMAGE = "/og-extrain-web.jpg";
 export const LOGO_URL = `${SITE_URL}/logo-schema.png`;

@@ -81,7 +81,7 @@ export default function BlogDetailsContent({ initialBlog }) {
             </div>
 
             <div className="relative h-[40vh] overflow-hidden">
-                <Image src={blog.thumbnail || "/og-image.jpg"} alt={blog.title} fill className="object-cover" priority />
+                <Image src={blog.thumbnail || "/og-extrain-web.jpg"} alt={blog.title} fill className="object-cover" priority />
                 <div className="absolute inset-0 bg-black/60" />
                 <div className="relative h-full container mx-auto px-4 flex flex-col justify-end pb-12">
                     <Link href="/blog" className="absolute top-8 left-8 flex items-center gap-2 text-white/80 hover:text-white transition-colors">

@@ -6,7 +6,7 @@ export const metadata = {
         title: "Extrain Web Blog",
         description: "Web development, design, SEO and marketing tips from our team in Dhaka.",
         url: "https://www.extrainweb.com/blog",
-        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Extrain Web Blog" }],
+        images: [{ url: "/og-extrain-web.jpg", width: 1200, height: 630, alt: "Extrain Web Blog" }],
     },
 };
 

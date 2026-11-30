@@ -10,7 +10,7 @@ export const metadata = {
         title: "Media & Content | Extrain Web",
         description: "Photography, video, graphics and copy that tell your story.",
         url: "https://www.extrainweb.com/media-content",
-        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Extrain Web Media & Content" }],
+        images: [{ url: "/og-extrain-web.jpg", width: 1200, height: 630, alt: "Extrain Web Media & Content" }],
     },
 };
 
