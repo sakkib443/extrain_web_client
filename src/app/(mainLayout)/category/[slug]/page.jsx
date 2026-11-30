@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
             title: cat.metaTitle || `${cat.name} Website Development in Bangladesh | Extrain Web`,
             description,
             url: `https://www.extrainweb.com/category/${slug}`,
-            images: [{ url: "/og-extrain-web.jpg", width: 1200, height: 630 }],
+            images: [{ url: "/og-extrain-web-v2.jpg", width: 1200, height: 630 }],
         },
     };
 }

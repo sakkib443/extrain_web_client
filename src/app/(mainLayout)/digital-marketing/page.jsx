@@ -10,7 +10,7 @@ export const metadata = {
         title: "Digital Marketing | Extrain Web",
         description: "SEO, social media and paid ads that bring real customers.",
         url: "https://www.extrainweb.com/digital-marketing",
-        images: [{ url: "/og-extrain-web.jpg", width: 1200, height: 630, alt: "Extrain Web Digital Marketing" }],
+        images: [{ url: "/og-extrain-web-v2.jpg", width: 1200, height: 630, alt: "Extrain Web Digital Marketing" }],
     },
 };
 

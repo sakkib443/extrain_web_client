@@ -15,7 +15,7 @@ export const metadata = {
         url: "https://www.extrainweb.com/website",
         images: [
             {
-                url: "/og-extrain-web.jpg",
+                url: "/og-extrain-web-v2.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Extrain Web Marketplace",
