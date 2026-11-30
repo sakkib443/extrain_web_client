@@ -11,8 +11,8 @@ export async function generateMetadata({ params }) {
     try {
         // Try slug first, then ID
         const apiUrl = isObjectId(id)
-            ? `https://extrain-web-server.vercel.app/api/websites/${id}`
-            : `https://extrain-web-server.vercel.app/api/websites/slug/${id}`;
+            ? `https://api.extrainweb.com/api/websites/${id}`
+            : `https://api.extrainweb.com/api/websites/slug/${id}`;
 
         const response = await fetch(apiUrl, { next: { revalidate: 60 } });
         const result = await response.json();
@@ -71,8 +71,8 @@ export default async function WebsiteDetailsPage({ params }) {
     try {
         // Try slug first, then ID
         const apiUrl = isObjectId(id)
-            ? `https://extrain-web-server.vercel.app/api/websites/${id}`
-            : `https://extrain-web-server.vercel.app/api/websites/slug/${id}`;
+            ? `https://api.extrainweb.com/api/websites/${id}`
+            : `https://api.extrainweb.com/api/websites/slug/${id}`;
 
         const response = await fetch(apiUrl, { next: { revalidate: 60 } });
 

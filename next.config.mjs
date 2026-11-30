@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // standalone = a small self-contained server for Docker / Coolify (also fine on Vercel)
+  output: "standalone",
   // images, fonts and videos in public/ are cached by browsers for a year (page speed).
   // If you replace one of these files, give the new file a new name so visitors get it.
   async headers() {
@@ -13,6 +15,10 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 31536000, // resized photos stay cached for a year (page speed)
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "api.extrainweb.com",
+      },
       {
         protocol: "https",
         hostname: "extrain-web-server.vercel.app",

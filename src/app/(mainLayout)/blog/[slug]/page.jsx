@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
         // posts written into the site first, then the database
         let blog = getStaticPost(slug);
         if (!blog) {
-            const response = await fetch(`https://extrain-web-server.vercel.app/api/blogs/slug/${slug}`, {
+            const response = await fetch(`https://api.extrainweb.com/api/blogs/slug/${slug}`, {
                 next: { revalidate: 60 },
             });
             const result = await response.json();
@@ -70,7 +70,7 @@ export default async function SingleBlogPage({ params }) {
     let blog = getStaticPost(slug);
 
     if (!blog) try {
-        const response = await fetch(`https://extrain-web-server.vercel.app/api/blogs/slug/${slug}`, {
+        const response = await fetch(`https://api.extrainweb.com/api/blogs/slug/${slug}`, {
             next: { revalidate: 60 },
         });
         const result = await response.json();

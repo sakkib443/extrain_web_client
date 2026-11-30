@@ -31,7 +31,7 @@ import {
 } from 'react-icons/fi';
 import { useTheme } from '@/providers/ThemeProvider';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://extrain-web-server.vercel.app/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.extrainweb.com/api';
 
 // Icon mapping for sections
 const sectionIconMap = {

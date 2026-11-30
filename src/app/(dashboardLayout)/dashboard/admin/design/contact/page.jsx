@@ -6,7 +6,7 @@ import { FaFacebookF, FaYoutube, FaLinkedinIn, FaWhatsapp, FaInstagram } from 'r
 import { useTheme } from '@/providers/ThemeProvider';
 import { FACEBOOK_URL } from '@/config/site';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://extrain-web-server.vercel.app/api';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.extrainweb.com/api';
 
 const ContactDesignPage = () => {
     const { isDark } = useTheme();

@@ -14,7 +14,7 @@ import { outlineStyle, filledAccent, reveal } from "@/components/Aboutpage/secti
 import { FACEBOOK_URL, YOUTUBE_URL, INSTAGRAM_URL, LINKEDIN_URL } from "@/config/site";
 import { BUSINESS, ADDRESS_LINE, ADDRESS_LINE_BN, MAP_EMBED_URL } from "@/config/business";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://extrain-web-server.vercel.app/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.extrainweb.com/api";
 
 // Fallback content — replaced by the admin-editable version from the API when it loads.
 const DEFAULT_CONTENT = {

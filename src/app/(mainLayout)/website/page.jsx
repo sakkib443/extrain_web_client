@@ -29,7 +29,7 @@ export default async function WebsitePage() {
     let websites = [];
 
     try {
-        const response = await fetch("https://extrain-web-server.vercel.app/api/websites?limit=100", {
+        const response = await fetch("https://api.extrainweb.com/api/websites?limit=100", {
             next: { revalidate: 60 },
         });
         const result = await response.json();

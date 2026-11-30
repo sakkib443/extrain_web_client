@@ -6,7 +6,7 @@ export const revalidate = 3600;
 
 async function getDashboardPosts() {
     try {
-        const res = await fetch("https://extrain-web-server.vercel.app/api/blogs?status=published&limit=50", { next: { revalidate: 3600 } });
+        const res = await fetch("https://api.extrainweb.com/api/blogs?status=published&limit=50", { next: { revalidate: 3600 } });
         if (!res.ok) return [];
         const json = await res.json();
         return Array.isArray(json.data) ? json.data.filter((b) => b.slug) : [];

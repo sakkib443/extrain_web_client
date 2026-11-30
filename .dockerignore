@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env
+.env.*
+*.backup.jsx
+SEO-STATUS.md
+extrain-web-profile-photo.png
+build-*.txt
+eslint_errors.json
+*.md

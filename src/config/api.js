@@ -3,7 +3,7 @@
 // সব API URL এখান থেকে export হবে
 // ===================================================================
 
-const PRODUCTION_API = 'https://extrain-web-server.vercel.app/api';
+const PRODUCTION_API = 'https://api.extrainweb.com/api';
 const LOCAL_API = 'http://localhost:5000/api';
 
 // Use production URL by default, localhost only in development

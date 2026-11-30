@@ -5,7 +5,7 @@ import { SITE_URL } from "@/config/business";
 import { KNOWN_SLUGS } from "@/data/categories";
 import { STATIC_POSTS } from "@/data/blogPosts";
 
-const API = "https://extrain-web-server.vercel.app/api";
+const API = "https://api.extrainweb.com/api";
 
 export const revalidate = 3600;
 
