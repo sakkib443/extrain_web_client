@@ -10,7 +10,10 @@ const METHODS = [
     { key: "bkash", emoji: "📱", label: "বিকাশ", labelEn: "bKash", value: "01753924093", hint: "Personal • Send Money" },
     { key: "rocket", emoji: "🚀", label: "রকেট", labelEn: "Rocket", value: "01753924093", hint: "Personal • Send Money" },
     { key: "nagad", emoji: "🔶", label: "নগদ", labelEn: "Nagad", value: "01753924093", hint: "Personal • Send Money" },
-    { key: "meghna", emoji: "🏦", label: "Meghna Bank", labelEn: "Meghna Bank", value: "111812300000263", hint: "Sheikh Sakibul Hasan" },
+    {
+        key: "bankasia", emoji: "🏦", label: "Bank Asia PLC.", labelEn: "Bank Asia PLC.", value: "03934009278", hint: "Sheikh Sakibul Hasan",
+        extra: ["Branch: Progoti Sarani Branch", "Routing No: 070263701"],
+    },
 ];
 
 const FULL_MESSAGE = `আপনার পেমেন্টটি সম্পন্ন করতে নিচে আমাদের নাম্বার দেওয়া হলো:
@@ -21,8 +24,11 @@ const FULL_MESSAGE = `আপনার পেমেন্টটি সম্প�
 🚀 রকেট: 01753924093
 🔶 নগদ: 01753924093
 
-🔶 Meghna Bank:
-111812300000263 [ Sheikh Sakibul Hasan ]
+🔶 BANK ASIA PLC.:
+Account No: 03934009278
+Account Name: Sheikh Sakibul Hasan
+Branch Name: PROGOTI SARANI BRANCH
+Routing No: 070263701
 
 Extrain Web Team`;
 
@@ -113,7 +119,7 @@ export default function PaymentMethods({ variant = "card" }) {
                 </button>
             </div>
             <p className={`text-xs text-slate-500 dark:text-slate-400 mb-3 ${bn}`}>
-                {isBn ? "নিচের যেকোনো নম্বরে Send Money করে ট্রানজেকশন আইডি নিচের ফর্মে দিন।" : "Send money to any number below, then enter the transaction ID in the form."}
+                {isBn ? "নিচের যেকোনো মাধ্যমে টাকা পাঠাতে পারেন। পাঠানোর পর WhatsApp-এ জানিয়ে দিন।" : "Pay through any method below, then let us know on WhatsApp."}
             </p>
 
             <div className="grid sm:grid-cols-2 gap-2.5">
@@ -130,6 +136,7 @@ export default function PaymentMethods({ variant = "card" }) {
                             </p>
                             <p className="font-mono text-[15px] font-bold tracking-wide text-slate-900 dark:text-white">{m.value}</p>
                             <p className="text-[11px] text-slate-400">{m.hint}</p>
+                            {m.extra?.map((line) => <p key={line} className="text-[11px] text-slate-400">{line}</p>)}
                         </div>
                         <span className={`shrink-0 grid place-items-center w-8 h-8 rounded-lg ${copied === m.key ? "text-emerald-500" : "text-slate-400 group-hover:text-[#0CB2A9]"}`}>
                             {copied === m.key ? <FiCheck size={17} /> : <FiCopy size={16} />}

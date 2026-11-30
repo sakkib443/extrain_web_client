@@ -5,8 +5,7 @@ import Link from 'next/link';
 import toast from 'react-hot-toast';
 import {
     FiUser, FiBriefcase, FiPhone, FiMail, FiGlobe, FiPackage,
-    FiFileText, FiCheckCircle, FiCreditCard, FiHash, FiChevronRight,
-    FiType, FiLink, FiCopy, FiGrid, FiHome, FiInfo,
+    FiCheckCircle, FiChevronRight, FiGrid, FiHome, FiInfo,
 } from 'react-icons/fi';
 import { ptApi, WEBSITE_TYPES } from '@/lib/projectTracker';
 import PaymentMethods from '@/components/sheard/PaymentMethods';
@@ -20,12 +19,6 @@ export default function ConfirmOrderPage() {
         websiteType: '', packageType: 'without_domain_hosting',
         desiredWebsiteName: '', referenceWebsite: '', similarToWebsite: '', projectDetails: '',
     });
-    const [ourWebsites, setOurWebsites] = useState([]);
-
-    // "আমাদের কোন ওয়েবসাইটের মতো" dropdown এর জন্য আমাদের সাইট লিস্ট আনা
-    useEffect(() => {
-        ptApi.getOurWebsites().then((list) => setOurWebsites(list || [])).catch(() => { });
-    }, []);
 
     // ওয়েবসাইটের কার্ড থেকে এলে (/confirm-order?website=<title>) সেই সাইটটাই আগে থেকে বাছা থাকে
     useEffect(() => {
@@ -49,15 +42,10 @@ export default function ConfirmOrderPage() {
             }));
         } catch { /* ignore */ }
     }, []);
-    const [showPayment, setShowPayment] = useState(false);
-    const [payment, setPayment] = useState({
-        method: 'bkash', senderNumber: '', amount: '', transactionId: '', date: '',
-    });
     const [submitting, setSubmitting] = useState(false);
     const [done, setDone] = useState(null);
 
     const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-    const setPay = (k) => (e) => setPayment({ ...payment, [k]: e.target.value });
 
     const submit = async (e) => {
         e.preventDefault();
@@ -68,15 +56,6 @@ export default function ConfirmOrderPage() {
         setSubmitting(true);
         try {
             const body = { ...form };
-            if (showPayment && (payment.transactionId || payment.senderNumber)) {
-                body.paymentInfo = {
-                    method: payment.method,
-                    senderNumber: payment.senderNumber,
-                    amount: payment.amount ? Number(payment.amount) : undefined,
-                    transactionId: payment.transactionId,
-                    date: payment.date,
-                };
-            }
             const data = await ptApi.submitRequest(body);
             // Account তৈরি হলে auto-login — token + user localStorage এ রাখা
             if (data?.account?.accessToken && typeof window !== 'undefined') {
@@ -168,7 +147,7 @@ export default function ConfirmOrderPage() {
                     {form.similarToWebsite && (
                         <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[13px] leading-relaxed text-emerald-800">
                             <FiCheckCircle className="mt-0.5 shrink-0" />
-                            <span>আপনি যে ডিজাইনের মতো ওয়েবসাইট চাইছেন: <b>{form.similarToWebsite}</b> (নিচের প্রজেক্ট ব্রিফে বদলাতে পারবেন)</span>
+                            <span>আপনি যে ডিজাইনের মতো ওয়েবসাইট চাইছেন: <b>{form.similarToWebsite}</b></span>
                         </div>
                     )}
 
@@ -205,70 +184,8 @@ export default function ConfirmOrderPage() {
                         </div>
                     </div>
 
-                    {/* Project brief — সব optional */}
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 space-y-3">
-                        <p className="text-sm font-semibold text-slate-600 flex items-center gap-2">
-                            <FiFileText style={{ color: BRAND }} /> প্রজেক্ট ব্রিফ <span className="text-xs font-normal text-slate-400">(সব optional)</span>
-                        </p>
-
-                        <div className="grid md:grid-cols-3 gap-3">
-                            <div className="relative">
-                                <FiType className={iconCls} />
-                                <input className={inputCls} placeholder="ওয়েবসাইটের নাম" value={form.desiredWebsiteName} onChange={set('desiredWebsiteName')} />
-                            </div>
-                            <div className="relative">
-                                <FiLink className={iconCls} />
-                                <input className={inputCls} placeholder="রেফারেন্স ওয়েবসাইট (link)" value={form.referenceWebsite} onChange={set('referenceWebsite')} />
-                            </div>
-                            <div className="relative">
-                                <FiCopy className={iconCls} />
-                                <select className={inputCls + ' appearance-none'} value={form.similarToWebsite} onChange={set('similarToWebsite')}>
-                                    <option value="">আমাদের কোন সাইটের মতো?</option>
-                                    {form.similarToWebsite && !ourWebsites.some((w) => w.title === form.similarToWebsite) && (
-                                        <option value={form.similarToWebsite}>{form.similarToWebsite}</option>
-                                    )}
-                                    {ourWebsites.map((w) => (
-                                        <option key={w._id || w.slug || w.title} value={w.title}>{w.title}</option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-
-                        <div className="relative">
-                            <FiFileText className="absolute left-4 top-3.5 text-slate-400" />
-                            <textarea rows={2} className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-orange-400 focus:ring-2 focus:ring-orange-100 outline-none transition text-slate-800" placeholder="বিস্তারিত ব্রিফ — কী টাইপের ওয়েবসাইট চান, কী কী ফিচার লাগবে..." value={form.projectDetails} onChange={set('projectDetails')} />
-                        </div>
-                    </div>
-
                     {/* কোথায় টাকা পাঠাবে — পেমেন্ট মাধ্যম */}
                     <PaymentMethods variant="card" />
-
-                    {/* Optional payment */}
-                    <div className="rounded-2xl border border-dashed border-orange-200 bg-orange-50/50 p-4">
-                        <label className="flex items-center gap-3 cursor-pointer select-none">
-                            <input type="checkbox" checked={showPayment} onChange={(e) => setShowPayment(e.target.checked)} className="w-5 h-5 accent-orange-500" />
-                            <span className="font-semibold text-slate-700 flex items-center gap-2">
-                                <FiCreditCard style={{ color: BRAND }} /> পেমেন্ট করে থাকলে ডিটেইলস দিন <span className="text-xs font-normal text-slate-400">(optional)</span>
-                            </span>
-                        </label>
-
-                        {showPayment && (
-                            <div className="grid md:grid-cols-4 gap-3 mt-4">
-                                <select className="px-4 py-2.5 rounded-lg border border-slate-200 bg-white outline-none text-slate-800" value={payment.method} onChange={setPay('method')}>
-                                    <option value="bkash">bKash</option>
-                                    <option value="nagad">Nagad</option>
-                                    <option value="rocket">Rocket</option>
-                                    <option value="bank">Bank</option>
-                                </select>
-                                <input className="px-4 py-2.5 rounded-lg border border-slate-200 bg-white outline-none text-slate-800" placeholder="যে নম্বর থেকে পাঠিয়েছেন" value={payment.senderNumber} onChange={setPay('senderNumber')} />
-                                <input className="px-4 py-2.5 rounded-lg border border-slate-200 bg-white outline-none text-slate-800" placeholder="Amount (৳)" type="number" value={payment.amount} onChange={setPay('amount')} />
-                                <div className="relative">
-                                    <FiHash className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
-                                    <input className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 bg-white outline-none text-slate-800" placeholder="Transaction ID" value={payment.transactionId} onChange={setPay('transactionId')} />
-                                </div>
-                            </div>
-                        )}
-                    </div>
 
                     {/* Submit — inline row so it stays compact */}
                     <div className="flex flex-col sm:flex-row items-center gap-3 pt-1">
