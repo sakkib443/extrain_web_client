@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
     FiPlus, FiRefreshCw, FiGlobe, FiServer, FiAlertTriangle, FiClock, FiDollarSign, FiTrendingUp, FiList, FiBell,
-    FiMessageCircle, FiArrowRight,
+    FiMessageCircle, FiArrowRight, FiUsers,
 } from 'react-icons/fi';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from 'recharts';
 import { useTheme } from '@/providers/ThemeProvider';
@@ -60,7 +60,9 @@ export default function DomainHostingOverview() {
     const expiring = count((i) => i.state === 'expiring');
     const expired = count((i) => i.state === 'expired');
     const activeOk = count((i) => i.state === 'active' || i.state === 'expiring');
-    const owing = count((i) => i.due > 0 && i.status !== 'cancelled');
+    const bothCount = count((i) => i.status !== 'cancelled' && i.type === 'both');
+    const domainOnly = count((i) => i.status !== 'cancelled' && i.type === 'domain');
+    const hostingOnly = count((i) => i.status !== 'cancelled' && i.type === 'hosting');
     const maxBucket = Math.max(1, ...buckets.map((b) => b.count));
 
     // each bar opens the registry on exactly the same days the bar counted
@@ -82,11 +84,12 @@ export default function DomainHostingOverview() {
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h1 className={`text-2xl font-bold ${cx.strong}`}>Domain &amp; Hosting</h1>
-                    <p className={`text-sm ${cx.muted}`}>{editor ? 'ডোমেইন ও হোস্টিংয়ের মেয়াদ আর রিনিউ — এক জায়গায়' : 'ডোমেইন ও হোস্টিং বিক্রির হিসাব, মেয়াদ আর বকেয়া — এক জায়গায়'}</p>
+                    <p className={`text-sm ${cx.muted}`}>{editor ? 'ডোমেইন ও হোস্টিংয়ের মেয়াদ আর রিনিউ — এক জায়গায়' : 'ডোমেইন ও হোস্টিং — কতগুলো কিনেছি, কেনা-বেচার হিসাব আর মেয়াদ, এক জায়গায়'}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     <button onClick={reload} title="Refresh" className={cx.iconBtn}><FiRefreshCw size={16} className={loading ? 'animate-spin' : ''} /></button>
                     <Link href="/dashboard/admin/domain-hosting/renewals" className={cx.ghostBtn}><FiBell size={16} /> {editor ? 'Renewals' : <>Renewals &amp; Dues</>}</Link>
+                    <Link href="/dashboard/admin/domain-hosting/clients" className={cx.ghostBtn}><FiUsers size={16} /> Clients</Link>
                     <Link href="/dashboard/admin/domain-hosting/all" className={cx.ghostBtn}><FiList size={16} /> All records</Link>
                     <button onClick={open.create} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white font-semibold shadow hover:opacity-90 transition" style={{ background: BRAND }}>
                         <FiPlus size={16} /> Add new
@@ -94,17 +97,25 @@ export default function DomainHostingOverview() {
                 </div>
             </div>
 
-            {/* The numbers that matter today */}
-            <div className={`grid grid-cols-2 gap-3 ${editor ? 'md:grid-cols-3' : 'md:grid-cols-3 xl:grid-cols-6'}`}>
-                <Kpi isDark={isDark} icon={FiGlobe} label="Live" value={activeOk} tone="emerald" sub={`${domains} domain · ${hostings} hosting`} />
+            {/* How many records: everything we bought, split by what was bought */}
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+                <Kpi isDark={isDark} icon={FiList} label="মোট রেকর্ড" value={live.length} tone="brand" sub="যত ডোমেইন/হোস্টিং কিনেছি" onClick={() => router.push('/dashboard/admin/domain-hosting/all')} />
+                <Kpi isDark={isDark} icon={FiGlobe} label="Domain + Hosting" value={bothCount} tone="indigo" sub="একসাথে দুইটা" />
+                <Kpi isDark={isDark} icon={FiGlobe} label="শুধু Domain" value={domainOnly} tone="sky" sub={`মোট ডোমেইন ${domains}টা`} onClick={() => router.push('/dashboard/admin/domain-hosting/domains')} />
+                <Kpi isDark={isDark} icon={FiServer} label="শুধু Hosting" value={hostingOnly} tone="sky" sub={`মোট হোস্টিং ${hostings}টা`} onClick={() => router.push('/dashboard/admin/domain-hosting/hosting')} />
                 <Kpi isDark={isDark} icon={FiClock} label="Expiring ≤ 30 days" value={expiring} tone={expiring > 0 ? 'amber' : 'slate'} sub="রিনিউ করাতে হবে" onClick={() => router.push('/dashboard/admin/domain-hosting/all?state=expiring')} />
                 <Kpi isDark={isDark} icon={FiAlertTriangle} label="Expired" value={expired} tone={expired > 0 ? 'rose' : 'slate'} sub="মেয়াদ শেষ" onClick={() => router.push('/dashboard/admin/domain-hosting/all?state=expired')} />
-                {!editor && <>
-                <Kpi isDark={isDark} icon={FiDollarSign} label="Unpaid dues" value={taka(sum.due)} tone={sum.due > 0 ? 'amber' : 'slate'} sub={`${owing}টা রেকর্ডে বাকি`} onClick={() => router.push('/dashboard/admin/domain-hosting/all?pay=due')} />
-                <Kpi isDark={isDark} icon={FiTrendingUp} label={`${monthName(today.slice(0, 7)).split(' ')[0]} revenue`} value={taka(thisMonth?.revenue)} tone="sky" sub={`profit ${taka(thisMonth?.profit)}`} />
-                <Kpi isDark={isDark} icon={FiServer} label="All-time profit" value={taka(sum.profit)} tone={sum.profit >= 0 ? 'emerald' : 'rose'} sub={`revenue ${taka(sum.revenue)}`} />
-                </>}
             </div>
+
+            {/* The money: what we paid, what we sold for, what clients paid */}
+            {!editor && (
+                <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                    <Kpi isDark={isDark} icon={FiDollarSign} label="কেনা দাম (Buy)" value={taka(sum.cost)} tone="rose" sub="আমাদের খরচ" />
+                    <Kpi isDark={isDark} icon={FiTrendingUp} label="বেচা দাম (Sell)" value={taka(sum.revenue)} tone="sky" sub="ক্লায়েন্টের দাম" />
+                    <Kpi isDark={isDark} icon={FiDollarSign} label="ক্লায়েন্ট দিয়েছে" value={taka(sum.paid)} tone="emerald" sub={sum.due > 0 ? `বাকি ${taka(sum.due)}` : 'সব পরিশোধিত ✅'} />
+                    <Kpi isDark={isDark} icon={FiServer} label="লাভ (Profit)" value={taka(sum.profit)} tone={sum.profit >= 0 ? 'emerald' : 'rose'} sub={`এই মাসে ${taka(thisMonth?.profit)}`} />
+                </div>
+            )}
 
             <div className="grid xl:grid-cols-3 gap-5">
                 {!editor && <Card cx={cx} title="Revenue & profit — last 12 months" className="xl:col-span-2"

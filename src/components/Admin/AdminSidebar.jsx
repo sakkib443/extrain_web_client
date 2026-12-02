@@ -127,8 +127,11 @@ const AdminSidebar = () => {
       gradient: 'from-sky-500 to-indigo-600',
       submenu: [
         { title: 'Overview', href: '/dashboard/admin/domain-hosting', icon: FiGrid },
+        { title: 'Client List', href: '/dashboard/admin/domain-hosting/clients', icon: FiUsers },
         { title: 'All Domains & Hosting', href: '/dashboard/admin/domain-hosting/all', icon: FiList },
-        { title: 'Renewals & Dues', href: '/dashboard/admin/domain-hosting/renewals', icon: FiBell },
+        { title: 'Domains', href: '/dashboard/admin/domain-hosting/domains', icon: FiGlobe },
+        { title: 'Hosting', href: '/dashboard/admin/domain-hosting/hosting', icon: FiServer },
+        { title: 'Renewals', href: '/dashboard/admin/domain-hosting/renewals', icon: FiBell },
       ],
     },
     {
