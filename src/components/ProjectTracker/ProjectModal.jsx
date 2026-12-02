@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { FiX, FiSave, FiPlus, FiTrash2, FiCheck, FiCheckCircle, FiCreditCard, FiCornerUpLeft, FiFileText, FiGlobe } from 'react-icons/fi';
 import { TEAM } from '@/data/team';
-import { ptApi, bdt, WEBSITE_TYPES, STATUS_OPTIONS, PACKAGE_TYPES, BILLING_MODES, domainProfit, domainDue } from '@/lib/projectTracker';
+import { ptApi, bdt, WEBSITE_TYPES, STATUS_OPTIONS, PACKAGE_TYPES, domainProfit, domainDue } from '@/lib/projectTracker';
 import { isEditor } from '@/lib/access';
 import { todayKey, addMonthsKey } from '@/lib/domainLogic';
 
@@ -74,7 +74,7 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
         hostingGB: linkedDomain?.hostingGB ?? '',
         owner: linkedDomain?.owner || '',
         provider: linkedDomain?.provider || '',
-        billing: linkedDomain?.billing || 'included',
+        billing: 'separate', // domain/hosting money is always separate from the project
         buyPrice: linkedDomain?.buyPrice ?? '',
         sellPrice: linkedDomain?.sellPrice ?? '',
         clientPaid: linkedDomain?.clientPaid ?? '',
@@ -349,27 +349,9 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
                                 </span>
                             </div>
 
-                            {/* দাম প্রজেক্টের ভিতরে না আলাদা — Total Revenue এর হিসাব এটার উপর নির্ভর করে */}
-                            {!editor && <div>
-                                <label className={label}>ডোমেইন/হোস্টিংয়ের পেমেন্ট</label>
-                                <div className="grid sm:grid-cols-2 gap-2">
-                                    {BILLING_MODES.map((b) => (
-                                        <button key={b.value} type="button" onClick={() => setDh({ ...dh, billing: b.value })}
-                                            className={`text-left px-3 py-2.5 rounded-lg border text-sm transition ${dh.billing === b.value
-                                                ? 'border-transparent text-white'
-                                                : isDark ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}
-                                            style={dh.billing === b.value ? { background: '#0CB2A9' } : {}}>
-                                            <span className="font-semibold block">{b.label}</span>
-                                            <span className={`text-[11px] ${dh.billing === b.value ? 'text-white/80' : 'text-slate-400'}`}>{b.hint}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                                <p className={`text-[11px] mt-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                                    {dh.billing === 'included'
-                                        ? <>Tracker এ Total দেখাবে <b>{bdt(Math.max(0, (Number(f.totalProjectAmount) || 0) - (Number(dh.sellPrice) || 0)))}</b> — মোট {bdt(Number(f.totalProjectAmount) || 0)} থেকে ডোমেইনের {bdt(Number(dh.sellPrice) || 0)} বাদ।</>
-                                        : <>প্রজেক্টের টাকার বাইরে — Tracker এর Total এ এই টাকা ঢুকবে না।</>}
-                                </p>
-                            </div>}
+                            {!editor && <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                                ডোমেইন/হোস্টিংয়ের টাকা প্রজেক্টের টাকা থেকে সম্পূর্ণ আলাদা — Tracker এর Total এ ঢুকবে না, Domain &amp; Hosting এ আলাদা হিসাব হবে।
+                            </p>}
 
                             <div className="grid md:grid-cols-3 gap-4">
                                 <div className={needsHostingGB ? '' : 'md:col-span-2'}>
@@ -402,14 +384,6 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
                                 </div>
                             </div>
 
-                            {/* included হলে installment এর কোন অংশটা ডোমেইনে গেল সেটা এখানেই ঠিক হয় */}
-                            {dh.billing === 'included' && (
-                                <div className={`rounded-lg px-3 py-2.5 text-[12px] ${isDark ? 'bg-slate-800/70 text-slate-300' : 'bg-white text-slate-600 border border-slate-200'}`}>
-                                    ক্লায়েন্টের দেওয়া মোট <b>{bdt(totalPaid)}</b> এর মধ্যে <b>{bdt(Number(dh.clientPaid) || 0)}</b> ডোমেইনে ধরা হচ্ছে —
-                                    তাই Tracker এ Paid দেখাবে <b className="text-emerald-500">{bdt(Math.max(0, totalPaid - (Number(dh.clientPaid) || 0)))}</b>,
-                                    Due <b className="text-amber-500">{bdt(Math.max(0, Math.max(0, (Number(f.totalProjectAmount) || 0) - (Number(dh.sellPrice) || 0)) - Math.max(0, totalPaid - (Number(dh.clientPaid) || 0))))}</b>।
-                                </div>
-                            )}
                             </>}
 
                             <div className="grid md:grid-cols-3 gap-4">

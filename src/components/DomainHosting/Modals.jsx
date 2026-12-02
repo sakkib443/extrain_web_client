@@ -9,7 +9,6 @@ import {
     FiSave, FiRefreshCw, FiDollarSign, FiEdit3, FiTrash2, FiLink2, FiX, FiMessageCircle, FiRotateCcw, FiCheckCircle,
 } from 'react-icons/fi';
 import { dhApi } from '@/lib/domainHosting';
-import { BILLING_MODES } from '@/lib/projectTracker';
 import { isEditor } from '@/lib/access';
 import {
     TYPE_LABEL, METHODS, CYCLES, PROVIDERS, addMonthsKey, dayKey, diffDays, fmtKey, taka, waLink, reminderText, relDays,
@@ -38,7 +37,7 @@ export function DomainFormModal({ isDark, item, projects, today, onClose, onSave
         owner: item?.owner || '',
         ownerPhone: item?.phone || '',
         ownerEmail: item?.email || '',
-        billing: item?.billing || 'separate',
+        billing: 'separate',
         purchaseDate: item?.purchase || today,
         expiryDate: item?.expiry || addMonthsKey(today, item?.cycleMonths || 12),
         nextPaymentDate: item?.nextPay || '',
@@ -105,7 +104,7 @@ export function DomainFormModal({ isDark, item, projects, today, onClose, onSave
             ownerPhone: f.ownerPhone,
             ownerEmail: f.ownerEmail,
             linkedProjectId: keptCode,
-            billing: keptCode ? f.billing : 'separate',
+            billing: 'separate', // never part of the project price
             purchaseDate: f.purchaseDate,
             expiryDate: f.expiryDate,
             nextPaymentDate: f.nextPaymentDate,
@@ -197,21 +196,6 @@ export function DomainFormModal({ isDark, item, projects, today, onClose, onSave
                     <p className="text-[11px] mt-1.5 text-amber-500">তালিকা থেকে বেছে নিন (লেখা মিলছে না)</p>
                 ) : null}
             </div>
-            {!editor && keptCode && (
-                <div>
-                    <label className={cx.label}>পেমেন্ট</label>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                        {BILLING_MODES.map((b) => (
-                            <button key={b.value} type="button" onClick={() => setF({ ...f, billing: b.value })}
-                                className={`text-left px-3 py-2.5 rounded-lg border text-sm transition ${f.billing === b.value ? 'border-transparent text-white' : isDark ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}`}
-                                style={f.billing === b.value ? { background: '#0CB2A9' } : {}}>
-                                <span className="font-semibold block">{b.label}</span>
-                                <span className={`text-[11px] ${f.billing === b.value ? 'text-white/80' : 'text-slate-400'}`}>{b.hint}</span>
-                            </button>
-                        ))}
-                    </div>
-                </div>
-            )}
 
             <SectionTitle isDark={isDark}>Dates · মেয়াদ</SectionTitle>
             <div className="grid md:grid-cols-4 gap-4">

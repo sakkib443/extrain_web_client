@@ -7,7 +7,7 @@ import {
     FiPlus, FiTrash2, FiEdit3, FiRefreshCw, FiX, FiSave, FiGlobe,
     FiTrendingUp, FiTrendingDown, FiDollarSign,
 } from 'react-icons/fi';
-import { ptApi, bdt, fmtDate, BILLING_MODES, domainProfit, domainDue } from '@/lib/projectTracker';
+import { ptApi, bdt, fmtDate, domainProfit, domainDue } from '@/lib/projectTracker';
 import { todayKey, addMonthsKey } from '@/lib/domainLogic';
 
 const Stat = ({ isDark, icon: Icon, label, value, tone }) => {
@@ -53,7 +53,7 @@ export default function DomainsTab({ isDark, month }) {
         setForm({
             domainName: d.domainName || '', type: d.type || 'domain', hostingGB: d.hostingGB ?? '',
             owner: d.owner || '', linkedProjectId: d.linkedProjectId || '',
-            linkedClientName: d.linkedClientName || '', billing: d.billing || 'separate',
+            linkedClientName: d.linkedClientName || '', billing: 'separate',
             provider: d.provider || '',
             buyPrice: d.buyPrice ?? '', sellPrice: d.sellPrice ?? '', clientPaid: d.clientPaid ?? '',
             purchaseDate: d.purchaseDate ? new Date(d.purchaseDate).toISOString().slice(0, 10) : '',
@@ -253,23 +253,6 @@ export default function DomainsTab({ isDark, month }) {
                                     ))}
                                 </select>
                             </div>
-                            {/* দাম প্রজেক্টের টোটালের ভিতরে না আলাদা — মাসের লাভের হিসাব এটার উপর নির্ভর করে */}
-                            <div>
-                                <label className={label}>পেমেন্ট</label>
-                                <div className="grid sm:grid-cols-2 gap-2">
-                                    {BILLING_MODES.map((b) => (
-                                        <button key={b.value} type="button" onClick={() => setForm({ ...form, billing: b.value })}
-                                            className={`text-left px-3 py-2.5 rounded-lg border text-sm transition ${form.billing === b.value
-                                                ? 'border-transparent text-white'
-                                                : isDark ? 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}`}
-                                            style={form.billing === b.value ? { background: '#0CB2A9' } : {}}>
-                                            <span className="font-semibold block">{b.label}</span>
-                                            <span className={`text-[11px] ${form.billing === b.value ? 'text-white/80' : 'text-slate-400'}`}>{b.hint}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-
                             <div className="grid md:grid-cols-4 gap-4">
                                 <div><label className={label}>Buy Price (৳)</label><input type="number" className={input} value={form.buyPrice} onChange={(e) => setForm({ ...form, buyPrice: e.target.value })} /></div>
                                 <div><label className={label}>Sell Price (৳)</label><input type="number" className={input} value={form.sellPrice} onChange={(e) => setForm({ ...form, sellPrice: e.target.value })} /></div>
