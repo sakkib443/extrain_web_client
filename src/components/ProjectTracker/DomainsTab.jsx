@@ -8,6 +8,7 @@ import {
     FiTrendingUp, FiTrendingDown, FiDollarSign,
 } from 'react-icons/fi';
 import { ptApi, bdt, fmtDate, BILLING_MODES, domainProfit, domainDue } from '@/lib/projectTracker';
+import { todayKey, addMonthsKey } from '@/lib/domainLogic';
 
 const Stat = ({ isDark, icon: Icon, label, value, tone }) => {
     const tones = { blue: 'from-blue-500 to-indigo-600', red: 'from-rose-500 to-red-600', green: 'from-emerald-500 to-green-600', slate: 'from-slate-500 to-slate-600' };
@@ -46,8 +47,8 @@ export default function DomainsTab({ isDark, month }) {
     };
     useEffect(() => { load(); }, [month]);
 
-    // নতুন ডোমেইন এই মাসেই যোগ হবে (purchaseDate ডিফল্ট = viewed month এর ১ তারিখ, editable)
-    const openNew = () => { setForm({ ...emptyForm, purchaseDate: month ? `${month}-01` : '' }); setEditing('new'); };
+    // new domain: bought today, expires in 1 year (both editable)
+    const openNew = () => { const t = todayKey(); setForm({ ...emptyForm, purchaseDate: t, expiryDate: addMonthsKey(t, 12) }); setEditing('new'); };
     const openEdit = (d) => {
         setForm({
             domainName: d.domainName || '', type: d.type || 'domain', hostingGB: d.hostingGB ?? '',

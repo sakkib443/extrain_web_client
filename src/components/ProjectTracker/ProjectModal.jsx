@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { FiX, FiSave, FiPlus, FiTrash2, FiCheck, FiCheckCircle, FiCreditCard, FiCornerUpLeft, FiFileText, FiGlobe } from 'react-icons/fi';
 import { TEAM } from '@/data/team';
 import { ptApi, bdt, WEBSITE_TYPES, STATUS_OPTIONS, PACKAGE_TYPES, BILLING_MODES, domainProfit, domainDue } from '@/lib/projectTracker';
 import { isEditor } from '@/lib/access';
+import { todayKey, addMonthsKey } from '@/lib/domainLogic';
 
 // An editor's form has no money fields at all. These are never sent for an editor (the server drops them as well).
 const MONEY_KEYS = ['totalProjectAmount', 'domainClientPaid', 'domainOurCost', 'installments', 'installmentCount', 'nextPayDate', 'adminNote'];
@@ -20,7 +21,8 @@ const withoutMoney = (body) => {
 };
 
 const toInput = (d) => (d ? new Date(d).toISOString().slice(0, 10) : '');
-const today = () => new Date().toISOString().slice(0, 10);
+// today's date in the user's own time zone (toISOString would give yesterday before 6 AM in Bangladesh)
+const today = () => todayKey();
 
 // শেষ non-refund installment কে auto করে balance রাখে (সব non-refund installment মিলে total হয়)
 const balanceLast = (rows, total) => {
@@ -35,6 +37,9 @@ const balanceLast = (rows, total) => {
 export default function ProjectModal({ isDark, project, defaultMonth, onClose, onSaved }) {
     const init = project || {};
     const editor = isEditor();
+    const isNew = !init._id;
+    // a new order always opens with today's date (can be changed)
+    const initialOrderDate = toInput(init.orderDate) || today();
     const [f, setF] = useState({
         projectId: init.projectId || '', // Order Number — editable, ফাঁকা রাখলে confirm এ auto
         clientName: init.clientName || '',
@@ -47,13 +52,13 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
         referenceWebsite: init.referenceWebsite || '',
         similarToWebsite: init.similarToWebsite || '',
         projectDetails: init.projectDetails || '',
-        orderDate: toInput(init.orderDate) || (defaultMonth ? `${defaultMonth}-01` : ''),
-        messageDate: toInput(init.messageDate),
+        orderDate: initialOrderDate,
+        messageDate: toInput(init.messageDate) || (isNew ? today() : ''),
         totalProjectAmount: init.totalProjectAmount || '',
         domainClientPaid: init.domainClientPaid || '',
         domainOurCost: init.domainOurCost || '',
         nextPayDate: toInput(init.nextPayDate),
-        projectStartDate: toInput(init.projectStartDate),
+        projectStartDate: toInput(init.projectStartDate) || (isNew ? today() : ''),
         projectDeliveryDate: toInput(init.projectDeliveryDate),
         status: init.status || 'pending', // 'request' হলে সেটাই রাখে — edit করলে auto-approve হবে না
         adminNote: init.adminNote || '',
@@ -73,11 +78,24 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
         buyPrice: linkedDomain?.buyPrice ?? '',
         sellPrice: linkedDomain?.sellPrice ?? '',
         clientPaid: linkedDomain?.clientPaid ?? '',
-        purchaseDate: toInput(linkedDomain?.purchaseDate),
-        expiryDate: toInput(linkedDomain?.expiryDate),
+        // domain/hosting is bought on the order day; expiry = 1 year later (both can be changed)
+        purchaseDate: toInput(linkedDomain?.purchaseDate) || initialOrderDate,
+        expiryDate: toInput(linkedDomain?.expiryDate) || addMonthsKey(toInput(linkedDomain?.purchaseDate) || initialOrderDate, 12),
         note: linkedDomain?.note || '',
     });
-    const setD = (k) => (e) => setDh((prev) => ({ ...prev, [k]: e.target.value }));
+    // purchase date follows the order date, and expiry follows the purchase date, until the user types their own
+    const purchaseTouched = useRef(!!linkedDomain?.purchaseDate);
+    const expiryTouched = useRef(!!linkedDomain?.expiryDate);
+    const setD = (k) => (e) => {
+        const v = e.target.value;
+        if (k === 'purchaseDate') purchaseTouched.current = true;
+        if (k === 'expiryDate') expiryTouched.current = true;
+        setDh((prev) => ({
+            ...prev,
+            [k]: v,
+            ...(k === 'purchaseDate' && !expiryTouched.current && v ? { expiryDate: addMonthsKey(v, 12) } : {}),
+        }));
+    };
 
     const hasPackage = f.packageType !== 'without_domain_hosting';
     const needsHostingGB = f.packageType === 'with_hosting' || f.packageType === 'with_domain_hosting';
@@ -103,7 +121,13 @@ export default function ProjectModal({ isDark, project, defaultMonth, onClose, o
         return !!(claim?.amount && first && Number(first.amount) === Number(claim.amount));
     });
 
-    const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+    const set = (k) => (e) => {
+        const v = e.target.value;
+        setF({ ...f, [k]: v });
+        if (k === 'orderDate' && v && !purchaseTouched.current) {
+            setDh((prev) => ({ ...prev, purchaseDate: v, ...(!expiryTouched.current ? { expiryDate: addMonthsKey(v, 12) } : {}) }));
+        }
+    };
 
     // Total Amount বদলালে শেষ installment auto-balance হয়
     const setTotalAmount = (e) => {

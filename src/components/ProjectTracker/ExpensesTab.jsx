@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { FiPlus, FiTrash2, FiRefreshCw, FiX, FiSave } from 'react-icons/fi';
 import { ptApi, bdt, fmtDate, monthLabel, EXPENSE_CATEGORIES, expenseCategoryLabel } from '@/lib/projectTracker';
+import { todayKey } from '@/lib/domainLogic';
 
 export default function ExpensesTab({ isDark, month, onChanged }) {
     const [expenses, setExpenses] = useState([]);
@@ -11,7 +12,7 @@ export default function ExpensesTab({ isDark, month, onChanged }) {
     const [showForm, setShowForm] = useState(false);
     const [saving, setSaving] = useState(false);
     const [filter, setFilter] = useState('all'); // কোন খাত দেখাচ্ছি
-    const [form, setForm] = useState({ reason: '', category: 'ads', amount: '', costDate: `${month}-01` });
+    const [form, setForm] = useState({ reason: '', category: 'ads', amount: '', costDate: todayKey() });
 
     const load = async () => {
         setLoading(true);
@@ -47,7 +48,7 @@ export default function ExpensesTab({ isDark, month, onChanged }) {
             await ptApi.createExpense({ ...form, amount: Number(form.amount) });
             toast.success('খরচ যোগ হয়েছে');
             setShowForm(false);
-            setForm({ reason: '', category: 'ads', amount: '', costDate: `${month}-01` });
+            setForm({ reason: '', category: 'ads', amount: '', costDate: todayKey() });
             load(); onChanged && onChanged();
         } catch (e) { toast.error(e.message); }
         finally { setSaving(false); }

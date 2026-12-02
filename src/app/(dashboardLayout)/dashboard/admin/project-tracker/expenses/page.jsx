@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fi';
 import { useTheme } from '@/providers/ThemeProvider';
 import { ptApi, bdt, fmtDate, monthLabel } from '@/lib/projectTracker';
+import { todayKey } from '@/lib/domainLogic';
 
 const CATEGORIES = ['ads', 'page_like', 'fb_video', 'salary', 'tools', 'domain_hosting', 'other'];
 
@@ -18,7 +19,7 @@ export default function ExpensesPage() {
     const [month, setMonth] = useState('');
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
-    const [form, setForm] = useState({ reason: '', category: 'ads', amount: '', costDate: new Date().toISOString().slice(0, 10) });
+    const [form, setForm] = useState({ reason: '', category: 'ads', amount: '', costDate: todayKey() });
     const [saving, setSaving] = useState(false);
 
     const load = async () => {
@@ -41,7 +42,7 @@ export default function ExpensesPage() {
             await ptApi.createExpense({ ...form, amount: Number(form.amount) });
             toast.success('খরচ যোগ হয়েছে');
             setShowForm(false);
-            setForm({ reason: '', category: 'ads', amount: '', costDate: new Date().toISOString().slice(0, 10) });
+            setForm({ reason: '', category: 'ads', amount: '', costDate: todayKey() });
             load();
         } catch (e) { toast.error(e.message); }
         finally { setSaving(false); }
