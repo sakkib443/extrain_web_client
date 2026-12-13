@@ -12,6 +12,11 @@ const nextConfig = {
       },
     ];
   },
+  // Website detail pages are locked for now: every one goes to the list. Delete this block to open them again
+  // (and put websitePages back in src/app/sitemap.js). The page itself is still in src/app/(mainLayout)/website/[id].
+  async redirects() {
+    return [{ source: "/website/:id", destination: "/website", permanent: false }];
+  },
   images: {
     minimumCacheTTL: 31536000, // resized photos stay cached for a year (page speed)
     remotePatterns: [
