@@ -47,19 +47,8 @@ export default async function sitemap() {
 
   const categoryPages = KNOWN_SLUGS.map((slug) => page(`/category/${slug}`, 0.7));
 
-  const [websites, blogs] = await Promise.all([
-    fetchList("/websites?limit=500"),
-    fetchList("/blogs?status=published&limit=500"),
-  ]);
-
-  const websitePages = websites
-    .filter((w) => w.slug || w._id)
-    .map((w) => ({
-      url: `${SITE_URL}/website/${w.slug || w._id}`,
-      lastModified: new Date(w.updatedAt || w.createdAt || Date.now()),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    }));
+  // website detail pages are locked (they redirect to /website, see next.config.mjs), so they are not listed
+  const blogs = await fetchList("/blogs?status=published&limit=500");
 
   const blogPages = blogs
     .filter((b) => b.slug)
@@ -78,5 +67,5 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...categoryPages, ...websitePages, ...staticPosts, ...blogPages];
+  return [...staticPages, ...categoryPages, ...staticPosts, ...blogPages];
 }

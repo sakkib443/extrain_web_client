@@ -42,6 +42,5 @@ next-env.d.ts
 .vercel
 
 # Environment files (secrets) - never commit
-.env
-.env.*
 !.env.example
+config.bat

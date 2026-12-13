@@ -18,12 +18,11 @@ const WebsiteCard = ({ product, view = "grid", theme = "light" }) => {
     const D = theme === "dark";
 
     const title = product.title || product.name || "Untitled";
-    const detailUrl = `/website/${product._id}`;
     const image = optimizeImage(product.images?.[0] || product.image || "/images/placeholder.png", 800);
     const category = product.category?.name || (isBn ? "ওয়েবসাইট" : "Website");
     const hasDiscount = product.offerPrice > 0 && product.offerPrice < product.price;
     const price = hasDiscount ? product.offerPrice : product.price;
-    const live = product.previewUrl || detailUrl;
+    const live = product.previewUrl || image; // the detail pages are locked: open the live site, else the full picture
 
     const card = D
         ? "border-white/10 bg-[color:var(--tone-deep)] hover:border-[#F8921C]/60 hover:shadow-[0_24px_50px_-28px_rgba(248,146,28,0.55)]"
@@ -45,12 +44,12 @@ const WebsiteCard = ({ product, view = "grid", theme = "light" }) => {
         <div className="grid grid-cols-2 gap-2">
             <a
                 href={live}
-                target={product.previewUrl ? "_blank" : "_self"}
+                target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border text-[13px] font-semibold transition-colors ${outline} ${bn}`}
             >
                 <LuEye size={16} />
-                {product.previewUrl ? (isBn ? "লাইভ প্রিভিউ" : "Live Preview") : (isBn ? "বিস্তারিত" : "Details")}
+                {product.previewUrl ? (isBn ? "ডেমো দেখুন" : "View Demo") : (isBn ? "ছবি দেখুন" : "View Design")}
             </a>
             <Link
                 href={orderUrl(title)}
@@ -65,14 +64,14 @@ const WebsiteCard = ({ product, view = "grid", theme = "light" }) => {
     if (view === "list") {
         return (
             <div className={`group flex w-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 md:flex-row ${card}`}>
-                <Link href={detailUrl} className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden md:w-[34%]">
+                <a href={live} target="_blank" rel="noopener noreferrer" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden md:w-[34%]">
                     <img src={image} alt={`${title} website design`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-                </Link>
+                </a>
                 <div className="flex flex-1 flex-col justify-center gap-3 p-5 md:p-6">
                     <span className={`text-xs ${muted} ${bn}`}>{category}</span>
-                    <Link href={detailUrl}>
+                    <a href={live} target="_blank" rel="noopener noreferrer">
                         <h3 style={D ? { color: "#fff" } : undefined} className={`text-xl font-semibold leading-snug transition-colors ${heading} ${bn}`}>{title}</h3>
-                    </Link>
+                    </a>
                     {product.description && <p className={`line-clamp-2 text-sm leading-6 ${muted} ${bn}`}>{product.description}</p>}
                     {priceLine}
                     <div className="max-w-md">{buttons}</div>
@@ -83,16 +82,16 @@ const WebsiteCard = ({ product, view = "grid", theme = "light" }) => {
 
     return (
         <div className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${card}`}>
-            <Link href={detailUrl} className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-white/[0.04]">
+            <a href={live} target="_blank" rel="noopener noreferrer" className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-white/[0.04]">
                 <img src={image} alt={`${title} website design`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                 <span className={`absolute left-3 top-3 max-w-[70%] truncate rounded-md border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md ${bn}`}>
                     {category}
                 </span>
-            </Link>
+            </a>
             <div className="flex flex-1 flex-col gap-2 p-5">
-                <Link href={detailUrl} className="block">
+                <a href={live} target="_blank" rel="noopener noreferrer" className="block">
                     <h3 style={D ? { color: "#fff" } : undefined} className={`line-clamp-2 text-[17px] font-semibold leading-snug transition-colors ${heading} ${bn}`}>{title}</h3>
-                </Link>
+                </a>
                 {priceLine}
                 <div className="mt-auto pt-3">{buttons}</div>
             </div>
